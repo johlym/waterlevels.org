@@ -17,8 +17,8 @@ class ContactMailerTest < ActionMailer::TestCase
       email.deliver_now
     end
 
-    assert_equal [ "contact@waterlevels.org" ], email.to
-    assert_includes email[:from].decoded, "contact@waterlevels.org"
+    assert_equal [ "contact@waterpulse.org" ], email.to
+    assert_includes email[:from].decoded, "contact@waterpulse.org"
 
     html = email.html_part.body.to_s
     css = html[/<style\b[^>]*>(.*?)<\/style>/m, 1].to_s
@@ -35,7 +35,7 @@ class ContactMailerTest < ActionMailer::TestCase
     assert_match(/Testing the form/, html)
     assert_match(/A &lt;tag&gt; &amp; an ampersand\./, html)
     assert_no_match(/&amp;lt;|&amp;amp;/, html)
-    assert_match(/Sent via the WaterLevels.org contact form/, html)
+    assert_match(/Sent via the WaterPulse.org contact form/, html)
     assert_match(/disable_open/, html)
     assert_match(/disable_click/, html)
     assert_match(/disable_utms/, html)

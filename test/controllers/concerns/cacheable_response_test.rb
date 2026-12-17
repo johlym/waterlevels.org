@@ -53,7 +53,7 @@ class CacheableResponseTest < ActionDispatch::IntegrationTest
       assert_response :success
       assert_includes response.headers["Cache-Control"], "no-store"
       assert_nil response.headers["Cloudflare-CDN-Cache-Control"]
-      assert_includes response.headers["Set-Cookie"].to_s, "_waterlevels_session"
+      assert_includes response.headers["Set-Cookie"].to_s, "_waterpulse_session"
       assert_includes response.body, 'name="csrf-token"'
     end
   end

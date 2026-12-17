@@ -30,7 +30,7 @@ describe("isCartoBasemapUrl", () => {
   })
 
   it("rejects unrelated hosts and invalid URLs", () => {
-    assert.equal(isCartoBasemapUrl("https://waterlevels.org/map"), false)
+    assert.equal(isCartoBasemapUrl("https://waterpulse.org/map"), false)
     assert.equal(isCartoBasemapUrl("https://carto.com/attributions"), false)
     assert.equal(isCartoBasemapUrl("not-a-url"), false)
   })
@@ -74,8 +74,8 @@ describe("cartoTransformRequest", () => {
       "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json?key=already"
     )
     assert.equal(
-      transform("https://waterlevels.org/api/map/stations").url,
-      "https://waterlevels.org/api/map/stations"
+      transform("https://waterpulse.org/api/map/stations").url,
+      "https://waterpulse.org/api/map/stations"
     )
   })
 

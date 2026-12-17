@@ -3,8 +3,8 @@ module Mcp
   # too short leaves POST /mcp disabled (404). Comparison matches Admin::Auth:
   # SHA256 hex digests via ActiveSupport::SecurityUtils.secure_compare.
   module Auth
-    TOKEN_ENV = "WATERLEVELS_MCP_TOKEN"
-    FRONT_DOOR_ENV = "WATERLEVELS_MCP_FRONT_DOOR"
+    TOKEN_ENV = "WATERPULSE_MCP_TOKEN"
+    FRONT_DOOR_ENV = "WATERPULSE_MCP_FRONT_DOOR"
     MIN_TOKEN_BYTES = 32
     MIN_FRONT_DOOR_BYTES = 16
     MAX_HEADER_BYTES = 512
@@ -36,7 +36,7 @@ module Mcp
       digest_match?(provided, token)
     end
 
-    # Header value must equal WATERLEVELS_MCP_FRONT_DOOR. Caller must reject
+    # Header value must equal WATERPULSE_MCP_FRONT_DOOR. Caller must reject
     # oversized headers first so this never hashes them.
     def front_door_matches?(header)
       return false unless configured?

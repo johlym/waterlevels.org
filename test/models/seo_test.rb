@@ -9,7 +9,7 @@ class SeoTest < ActiveSupport::TestCase
     assert_equal "Cambridge Reservoir, Unnamed Tributary 3 Water Level | MA", title
     assert_operator title.length, :<=, Seo::GAUGE_TITLE_LIMIT
     assert_not_includes title, "Tribute"
-    assert_not_includes title, "WaterLevels.org"
+    assert_not_includes title, "WaterPulse.org"
   end
 
   test "short gauge names keep flow in the title when it still fits" do
@@ -63,8 +63,8 @@ class SeoTest < ActiveSupport::TestCase
 
   test "website credits a person rather than an organization" do
     data = Seo.website(
-      name: "WaterLevels.org",
-      url: "https://waterlevels.org/",
+      name: "WaterPulse.org",
+      url: "https://waterpulse.org/",
       description: "Search gauges."
     )
 
@@ -76,15 +76,15 @@ class SeoTest < ActiveSupport::TestCase
 
   test "breadcrumb list numbers visible ancestors and the current page" do
     data = Seo.breadcrumb_list([
-      [ "Map", "https://waterlevels.org/" ],
-      [ "Massachusetts", "https://waterlevels.org/gauges/ma" ],
-      [ "Middlesex", "https://waterlevels.org/gauges/ma#middlesex" ],
-      [ "Cambridge Reservoir, Unnamed Tributary 3, Near Lexington, MA", "https://waterlevels.org/gauges/ma/01104420-cambridge" ]
+      [ "Map", "https://waterpulse.org/" ],
+      [ "Massachusetts", "https://waterpulse.org/gauges/ma" ],
+      [ "Middlesex", "https://waterpulse.org/gauges/ma#middlesex" ],
+      [ "Cambridge Reservoir, Unnamed Tributary 3, Near Lexington, MA", "https://waterpulse.org/gauges/ma/01104420-cambridge" ]
     ])
 
     assert_equal "BreadcrumbList", data["@type"]
     assert_equal [ 1, 2, 3, 4 ], data["itemListElement"].map { |item| item["position"] }
     assert_equal "Massachusetts", data["itemListElement"][1]["name"]
-    assert_equal "https://waterlevels.org/gauges/ma", data["itemListElement"][1]["item"]
+    assert_equal "https://waterpulse.org/gauges/ma", data["itemListElement"][1]["item"]
   end
 end

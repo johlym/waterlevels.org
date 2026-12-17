@@ -4,7 +4,7 @@ class OgImageTest < ActiveSupport::TestCase
   test "default svg includes brand and tagline" do
     svg = OgImage.new(:default).svg
 
-    assert_includes svg, "WaterLevels.org"
+    assert_includes svg, "WaterPulse.org"
     assert_includes svg, "Monitor water levels"
     assert_includes svg, "in real-time"
     assert_includes svg, "#09090b"

@@ -27,7 +27,7 @@ module Subscriptions
       else
         @subscriber.unsubscribe_all!
         @token.mark_used!
-        redirect_to subscriptions_path, notice: "You have been unsubscribed from all WaterLevels.org email alerts."
+        redirect_to subscriptions_path, notice: "You have been unsubscribed from all WaterPulse.org email alerts."
       end
     end
 

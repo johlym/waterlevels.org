@@ -1,8 +1,8 @@
-# WaterLevels.org
+# WaterPulse.org
 
-WaterLevels.org maps USGS monitoring locations and curated Bureau of Reclamation, U.S. Army Corps of Engineers, National Weather Service (NWPS), and California Data Exchange Center gauges, presenting streamflow, water level, and temperature readings for streams, rivers, lakes, and reservoirs across the United States. Flood categories and stage thresholds come from the National Weather Service National Water Prediction Service (NWPS) when a match exists.
+WaterPulse.org maps USGS monitoring locations and curated Bureau of Reclamation, U.S. Army Corps of Engineers, National Weather Service (NWPS), and California Data Exchange Center gauges, presenting streamflow, water level, and temperature readings for streams, rivers, lakes, and reservoirs across the United States. Flood categories and stage thresholds come from the National Weather Service National Water Prediction Service (NWPS) when a match exists.
 
-This is not an official USGS, USBR, USACE, NWS, or CDEC website. WaterLevels.org is a personal project by Johnathan Lyman (https://johnathan.org).
+This is not an official USGS, USBR, USACE, NWS, or CDEC website. WaterPulse.org is a personal project by Johnathan Lyman (https://johnathan.org).
 
 ## Pages
 
@@ -18,7 +18,7 @@ This is not an official USGS, USBR, USACE, NWS, or CDEC website. WaterLevels.org
 
 ## Data and APIs
 
-WaterLevels.org does not offer a public third-party data API. First-party `/api/*` endpoints are for the website itself and are not open for external use.
+WaterPulse.org does not offer a public third-party data API. First-party `/api/*` endpoints are for the website itself and are not open for external use.
 
 For programmatic access, use:
 

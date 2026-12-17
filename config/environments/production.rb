@@ -53,8 +53,10 @@ Rails.application.configure do
 
   config.action_mailer.raise_delivery_errors = true
   config.action_mailer.perform_caching = false
+  # Canonical host is waterpulse.org. Keep waterlevels.org and www.waterlevels.org
+  # as path-preserving redirects to that host. Do not drop those redirects.
   config.action_mailer.default_url_options = {
-    host: ENV.fetch("APP_HOST", "waterlevels.org"),
+    host: ENV.fetch("APP_HOST", "waterpulse.org"),
     protocol: "https"
   }
   # Delivery method + Bento keys: config/initializers/action_mailer_bento.rb

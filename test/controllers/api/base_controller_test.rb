@@ -24,7 +24,7 @@ class Api::BaseControllerTest < ActionDispatch::IntegrationTest
   test "forbids map station requests with only the client header" do
     get "/api/map/stations",
       params: { bbox: "-125,45,-120,49" },
-      headers: { "X-WaterLevels-Client" => "web" }
+      headers: { "X-WaterPulse-Client" => "web" }
     assert_response :forbidden
   end
 
