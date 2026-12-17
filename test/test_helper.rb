@@ -108,7 +108,7 @@ module ActionDispatch
 
     def first_party_api_headers
       {
-        "X-WaterLevels-Client" => FirstPartyApiRequest::CLIENT_VALUE,
+        "X-WaterPulse-Client" => FirstPartyApiRequest::CLIENT_VALUE,
         "Sec-Fetch-Site" => "same-origin"
       }
     end

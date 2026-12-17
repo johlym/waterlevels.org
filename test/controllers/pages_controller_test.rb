@@ -16,7 +16,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "WCAG 2.2 Level AA"
     assert_includes response.body, "not a claim that every page conforms"
     assert_includes response.body, "Stations in view"
-    assert_includes response.body, "contact@waterlevels.org"
+    assert_includes response.body, "contact@waterpulse.org"
     assert_includes response.body, contact_path
   end
 
@@ -42,6 +42,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "General Data Protection Regulation"
     assert_includes response.body, "Johnathan Lyman"
     assert_includes response.body, "https://johnathan.org"
+    assert_includes response.body, "WaterPulse.org was formerly WaterLevels.org."
     assert_includes response.body, "October 1, 2026"
     assert_includes response.body, contact_path
     refute_includes response.body, "Bytoro"
@@ -54,6 +55,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "personal project"
     assert_includes response.body, "Johnathan Lyman"
     assert_includes response.body, "https://johnathan.org"
+    assert_includes response.body, "WaterPulse.org was formerly WaterLevels.org."
     refute_includes response.body, "Bytoro"
   end
 
@@ -64,6 +66,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Johnathan Lyman"
     assert_includes response.body, "https://johnathan.org"
     assert_includes response.body, "personal project"
+    assert_includes response.body, "WaterPulse.org was formerly WaterLevels.org."
     assert_includes response.body, "October 1, 2026"
     refute_includes response.body, "Bytoro"
     assert_includes response.body, "$100"

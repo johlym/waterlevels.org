@@ -1,6 +1,6 @@
 module Navigation
   class BarComponent < ViewComponent::Base
-    def initialize(brand: "WaterLevels.org", overlay: false, map_controls: false)
+    def initialize(brand: "WaterPulse.org", overlay: false, map_controls: false)
       @brand = brand
       @overlay = overlay
       @map_controls = map_controls

@@ -5,11 +5,11 @@ default: &default
 
 development:
   <<: *default
-  database: waterlevels_development
+  database: waterpulse_development
 
 test:
   <<: *default
-  database: waterlevels_test
+  database: waterpulse_test
   <% if ENV["DATABASE_URL"].present? %>
   url: <%= ENV["DATABASE_URL"] %>
   <% end %>

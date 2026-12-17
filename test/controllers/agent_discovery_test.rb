@@ -10,14 +10,14 @@ class AgentDiscoveryTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Disallow: /api"
     assert_includes response.body, "Disallow: /mcp"
     assert_includes response.body, "Disallow: /subscriptions"
-    assert_includes response.body, "Sitemap: https://waterlevels.org/sitemap.xml"
+    assert_includes response.body, "Sitemap: https://waterpulse.org/sitemap.xml"
   end
 
   test "llms.txt describes the site and points agents at USGS and NWPS" do
     get "/llms.txt"
 
     assert_response :success
-    assert_includes response.body, "WaterLevels.org"
+    assert_includes response.body, "WaterPulse.org"
     assert_includes response.body, "personal project by Johnathan Lyman"
     assert_includes response.body, "https://johnathan.org"
     assert_includes response.body, "does not offer a public third-party data API"

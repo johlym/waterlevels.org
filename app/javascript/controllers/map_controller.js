@@ -195,7 +195,7 @@ export default class extends Controller {
 
     return [
       '<a href="https://leafletjs.com" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C9AFF" d="M0 0h12v4H0z"/><path fill="#FFF" d="M0 4h12v3H0z"/><path fill="#FD817D" d="M0 7h12v1H0z"/></svg> Leaflet</a>',
-      `&copy; ${year} <a href="/">WaterLevels.org</a> - <a href="${privacy}">Privacy</a> - <a href="${terms}">Terms</a>`
+      `&copy; ${year} <a href="/">WaterPulse.org</a> - <a href="${privacy}">Privacy</a> - <a href="${terms}">Terms</a>`
     ].join(" | ")
   }
 

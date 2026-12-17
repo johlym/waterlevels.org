@@ -81,7 +81,7 @@ class TurnstileVerificationTest < ActiveSupport::TestCase
     hostnames = TurnstileVerification.hostnames_for(
       env: ActiveSupport::StringInquirer.new("production"),
       configured: "localhost",
-      app_host: "waterlevels.org"
+      app_host: "waterpulse.org"
     )
 
     assert_equal [ "localhost" ], hostnames
@@ -91,15 +91,15 @@ class TurnstileVerificationTest < ActiveSupport::TestCase
     hostnames = TurnstileVerification.hostnames_for(
       env: ActiveSupport::StringInquirer.new("production"),
       configured: nil,
-      app_host: "https://waterlevels.org"
+      app_host: "https://waterpulse.org"
     )
 
-    assert_equal [ "waterlevels.org", "www.waterlevels.org" ], hostnames
+    assert_equal [ "waterpulse.org", "www.waterpulse.org" ], hostnames
   end
 
   test "accepts a www hostname when that host is configured" do
-    ENV["TURNSTILE_HOSTNAMES"] = "https://waterlevels.org"
-    stub_siteverify(success: true, action: "contact", hostname: "waterlevels.org")
+    ENV["TURNSTILE_HOSTNAMES"] = "https://waterpulse.org"
+    stub_siteverify(success: true, action: "contact", hostname: "waterpulse.org")
 
     assert verification.success?
   end

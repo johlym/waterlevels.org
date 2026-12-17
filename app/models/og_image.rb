@@ -74,7 +74,7 @@ class OgImage
         #{svg_defs}
         #{background_layers}
         #{brand_mark(x: 96, y: 120, size: 72)}
-        <text x="192" y="168" font-family="Space Grotesk" font-size="42" font-weight="700" fill="#fafafa" letter-spacing="-0.03em">WaterLevels.org</text>
+        <text x="192" y="168" font-family="Space Grotesk" font-size="42" font-weight="700" fill="#fafafa" letter-spacing="-0.03em">WaterPulse.org</text>
         <text x="96" y="300" font-family="Space Grotesk" font-size="72" font-weight="700" fill="#fafafa" letter-spacing="-0.04em">Monitor water levels</text>
         <text x="96" y="380" font-family="Space Grotesk" font-size="72" font-weight="700" fill="url(#accentText)" letter-spacing="-0.04em">in real-time</text>
         <text x="96" y="470" font-family="DM Sans" font-size="28" font-weight="500" fill="#a1a1aa">Streamflow · Gauge height · Temperature</text>
@@ -97,7 +97,7 @@ class OgImage
         #{svg_defs}
         #{background_layers}
         #{brand_mark(x: 80, y: 56, size: 48)}
-        <text x="148" y="90" font-family="Space Grotesk" font-size="28" font-weight="600" fill="#fafafa" letter-spacing="-0.02em">WaterLevels.org</text>
+        <text x="148" y="90" font-family="Space Grotesk" font-size="28" font-weight="600" fill="#fafafa" letter-spacing="-0.02em">WaterPulse.org</text>
         <text x="#{WIDTH - 80}" y="90" text-anchor="end" font-family="DM Sans" font-size="22" font-weight="500" fill="#a1a1aa">USGS · #{escape(state)}</text>
 
         <text x="80" y="210" font-family="Space Grotesk" font-size="52" font-weight="700" fill="#fafafa" letter-spacing="-0.035em">#{escape(name)}</text>
@@ -316,9 +316,9 @@ class OgImage
       override = ENV["OG_FONTCONFIG_FILE"].to_s
       return override if override.present?
 
-      cache_dir = File.join(Dir.tmpdir, "waterlevels-og-fontconfig-cache")
+      cache_dir = File.join(Dir.tmpdir, "waterpulse-og-fontconfig-cache")
       FileUtils.mkdir_p(cache_dir)
-      path = File.join(Dir.tmpdir, "waterlevels-og-fonts.conf")
+      path = File.join(Dir.tmpdir, "waterpulse-og-fonts.conf")
       contents = <<~XML
         <?xml version="1.0"?>
         <fontconfig>

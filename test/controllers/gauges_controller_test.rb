@@ -226,7 +226,7 @@ class GaugesControllerTest < ActionDispatch::IntegrationTest
     assert_operator title.length, :<=, 60
     assert_includes response.body, "<h1>Cambridge Reservoir, Unnamed Tributary 3, Near Lexington, MA</h1>"
     assert_includes response.body, 'rel="canonical" href="http://www.example.com/gauges/ma/'
-    assert_not_includes title, "WaterLevels.org"
+    assert_not_includes title, "WaterPulse.org"
     assert_includes response.body, 'type="application/ld+json"'
     assert_includes response.body, "BreadcrumbList"
     assert_includes response.body, "Massachusetts"

@@ -4,7 +4,7 @@
 # enough to block casual URL scraping. Payloads are Redis-cached via
 # ApiResponseCache and returned with private/no-store HTTP headers.
 class FirstPartyApiRequest
-  CLIENT_HEADER = "X-WaterLevels-Client"
+  CLIENT_HEADER = "X-WaterPulse-Client"
   CLIENT_VALUE = "web"
   ALLOWED_FETCH_SITES = %w[same-origin same-site].freeze
   ALLOWED_FETCH_MODES = %w[cors same-origin].freeze
@@ -24,7 +24,7 @@ class FirstPartyApiRequest
   private
 
   def client_header_valid?
-    @request.get_header("HTTP_X_WATERLEVELS_CLIENT").to_s == CLIENT_VALUE
+    @request.get_header("HTTP_X_WATERPULSE_CLIENT").to_s == CLIENT_VALUE
   end
 
   def first_party_context?

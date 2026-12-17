@@ -10,7 +10,7 @@ class AlertMailer < ApplicationMailer
   # Double opt-in confirmation after signup.
   def verify_email
     @verify_url = subscriptions_verify_url(token: params[:token])
-    mail(to: @subscriber.email, subject: "Confirm your WaterLevels.org email alerts")
+    mail(to: @subscriber.email, subject: "Confirm your WaterPulse.org email alerts")
   end
 
   # Station signup receipt: confirm (when needed), undo this watch, plus manage.
@@ -29,7 +29,7 @@ class AlertMailer < ApplicationMailer
   # “Here’s your manage link” after email verification or manage-link request.
   def manage_link
     @manage_url = subscriptions_manage_url(token: params[:token])
-    mail(to: @subscriber.email, subject: "Your WaterLevels.org alert preferences")
+    mail(to: @subscriber.email, subject: "Your WaterPulse.org alert preferences")
   end
 
   def flood_category_change
@@ -124,7 +124,7 @@ class AlertMailer < ApplicationMailer
     @station_url = gauge_url_for(@location)
     mail(
       to: @subscriber.email,
-      subject: "#{label} alert (preview) — WaterLevels.org"
+      subject: "#{label} alert (preview) — WaterPulse.org"
     )
   end
 end

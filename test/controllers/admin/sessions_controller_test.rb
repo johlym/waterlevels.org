@@ -29,7 +29,7 @@ class Admin::SessionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_includes response.headers["Cache-Control"], "no-store"
-    assert_includes response.headers["Set-Cookie"].to_s, "_waterlevels_session"
+    assert_includes response.headers["Set-Cookie"].to_s, "_waterpulse_session"
     assert_includes response.body, "Admin sign in"
     assert_includes response.body, "Admin"
     assert_includes response.body, "Return to site"

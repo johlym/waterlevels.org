@@ -3,7 +3,7 @@ module Mcp
   # Batches (JSON arrays) are rejected. Tool work is delegated to Mcp::Tools.
   class Server
     PROTOCOL_VERSION = "2025-06-18"
-    SERVER_NAME = "waterlevels"
+    SERVER_NAME = "waterpulse"
     SERVER_VERSION = "1.0.0"
 
     Request = Data.define(:id, :method_name, :params, :notification) do

@@ -1,5 +1,5 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: ENV.fetch("MAIL_FROM", "WaterLevels.org <contact@waterlevels.org>")
+  default from: ENV.fetch("MAIL_FROM", "WaterPulse.org <contact@waterpulse.org>")
   layout "mailer"
   helper MailerHelper
 

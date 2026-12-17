@@ -108,7 +108,7 @@ jobs:
         env:
           RAILS_ENV: test
           CI: true
-          DATABASE_URL: postgres://postgres:postgres@localhost:5432/waterlevels_test
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/waterpulse_test
           # Intentionally unset REDIS_URL so RedisConfig keeps its default
           # (asserted by test/lib/redis_config_test.rb).
           # Includes test/integration/accessibility_smoke_test.rb (skip links,

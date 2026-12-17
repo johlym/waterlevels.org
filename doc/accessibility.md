@@ -1,6 +1,6 @@
 # Accessibility
 
-WaterLevels.org targets **WCAG 2.2 Level AA** as the claimable baseline. WCAG 3.0 remains a Working Draft; we use its outcome framing (especially for maps, charts, and status color) but do not claim WCAG 3 conformance.
+WaterPulse.org targets **WCAG 2.2 Level AA** as the claimable baseline. WCAG 3.0 remains a Working Draft; we use its outcome framing (especially for maps, charts, and status color) but do not claim WCAG 3 conformance.
 
 Architectural / agent-facing contracts (contrast token bans, smoke-tested landmarks and ARIA patterns, pre-push checklist) live in [`DESIGN.md` §15](../DESIGN.md#15-accessibility-required-for-ui-work). Keep this file and that section aligned when CI guards change.
 
@@ -32,7 +32,7 @@ Escape closes map popups, settings, and mobile search.
 
 ## Contact / Turnstile
 
-The contact form uses Cloudflare Turnstile. If the widget fails, users can email [contact@waterlevels.org](mailto:contact@waterlevels.org). Field errors use `aria-invalid` and `aria-describedby`.
+The contact form uses Cloudflare Turnstile. If the widget fails, users can email [contact@waterpulse.org](mailto:contact@waterpulse.org). Field errors use `aria-invalid` and `aria-describedby`.
 
 ## Automated checks
 

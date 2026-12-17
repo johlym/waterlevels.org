@@ -5,28 +5,28 @@ class McpControllerTest < ActionDispatch::IntegrationTest
   FRONT_DOOR = "mcp-test-front-door"
 
   setup do
-    @previous = ENV["WATERLEVELS_MCP_TOKEN"]
-    @previous_front_door = ENV["WATERLEVELS_MCP_FRONT_DOOR"]
-    ENV["WATERLEVELS_MCP_TOKEN"] = TOKEN
-    ENV["WATERLEVELS_MCP_FRONT_DOOR"] = FRONT_DOOR
+    @previous = ENV["WATERPULSE_MCP_TOKEN"]
+    @previous_front_door = ENV["WATERPULSE_MCP_FRONT_DOOR"]
+    ENV["WATERPULSE_MCP_TOKEN"] = TOKEN
+    ENV["WATERPULSE_MCP_FRONT_DOOR"] = FRONT_DOOR
     McpController::RATE_LIMIT_STORE.clear
   end
 
   teardown do
-    restore_env("WATERLEVELS_MCP_TOKEN", @previous)
-    restore_env("WATERLEVELS_MCP_FRONT_DOOR", @previous_front_door)
+    restore_env("WATERPULSE_MCP_TOKEN", @previous)
+    restore_env("WATERPULSE_MCP_FRONT_DOOR", @previous_front_door)
     Mcp::Inflight.release
   end
 
   test "unset token returns 404" do
-    ENV.delete("WATERLEVELS_MCP_TOKEN")
+    ENV.delete("WATERPULSE_MCP_TOKEN")
     mcp_post(rpc("ping"))
 
     assert_response :not_found
   end
 
   test "short token returns 404" do
-    ENV["WATERLEVELS_MCP_TOKEN"] = "secret"
+    ENV["WATERPULSE_MCP_TOKEN"] = "secret"
     mcp_post(rpc("ping"))
 
     assert_response :not_found
@@ -52,11 +52,11 @@ class McpControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "short or unset front door returns 404" do
-    ENV["WATERLEVELS_MCP_FRONT_DOOR"] = "too-short"
+    ENV["WATERPULSE_MCP_FRONT_DOOR"] = "too-short"
     mcp_post(rpc("ping"))
     assert_response :not_found
 
-    ENV.delete("WATERLEVELS_MCP_FRONT_DOOR")
+    ENV.delete("WATERPULSE_MCP_FRONT_DOOR")
     mcp_post(rpc("ping"))
     assert_response :not_found
   end
@@ -85,7 +85,7 @@ class McpControllerTest < ActionDispatch::IntegrationTest
     assert_equal "private, no-store", response.headers["Cache-Control"]
     assert_equal "2025-06-18", json.dig("result", "protocolVersion")
     assert_equal false, json.dig("result", "capabilities", "tools", "listChanged")
-    assert_equal "waterlevels", json.dig("result", "serverInfo", "name")
+    assert_equal "waterpulse", json.dig("result", "serverInfo", "name")
     assert_equal "1.0.0", json.dig("result", "serverInfo", "version")
     assert_nil response.headers["Mcp-Session-Id"]
 

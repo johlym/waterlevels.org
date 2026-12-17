@@ -1,6 +1,6 @@
 # Missing features vs HydroTrace mockups
 
-Gaps between the Shuffle/HydroTrace mockups (`shuffle 2`) and what WaterLevels.org currently ships. Items below are not implemented unless noted as partial.
+Gaps between the Shuffle/HydroTrace mockups (`shuffle 2`) and what WaterPulse.org currently ships. Items below are not implemented unless noted as partial.
 
 ## Global / product chrome
 

@@ -38,7 +38,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, "Get alerts for this station"
     assert_includes response.headers["Cache-Control"], "no-store"
     assert_equal "noindex, nofollow", response.headers["X-Robots-Tag"]
-    assert_includes response.headers["Set-Cookie"].to_s, "_waterlevels_session"
+    assert_includes response.headers["Set-Cookie"].to_s, "_waterpulse_session"
   ensure
     ActionController::Base.allow_forgery_protection = previous
   end

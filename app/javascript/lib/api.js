@@ -2,7 +2,7 @@
 // first-party Stimulus fetches against `/api/*`.
 export const FIRST_PARTY_API_HEADERS = {
   Accept: "application/json",
-  "X-WaterLevels-Client": "web"
+  "X-WaterPulse-Client": "web"
 }
 
 export function firstPartyApiFetch(url, options = {}) {

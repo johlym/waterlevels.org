@@ -116,7 +116,7 @@ class TurnstileVerification
     private
 
     def app_hostnames(app_host)
-      host = normalize_hostname(app_host.presence || "waterlevels.org")
+      host = normalize_hostname(app_host.presence || "waterpulse.org")
       return [] if host.blank?
 
       if host.start_with?("www.")

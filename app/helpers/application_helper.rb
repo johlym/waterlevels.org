@@ -23,13 +23,13 @@ module ApplicationHelper
   def public_meta_tags
     image = social_image_url
     {
-      site: "WaterLevels.org",
+      site: "WaterPulse.org",
       reverse: true,
       description: "Live USGS streamflow, water level, and temperature gauges across the United States.",
       canonical: social_page_url,
       icon: site_icon_tags,
       og: {
-        site_name: "WaterLevels.org",
+        site_name: "WaterPulse.org",
         type: "website",
         url: social_page_url,
         title: :full_title,
