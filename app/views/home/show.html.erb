@@ -14,189 +14,157 @@
   <%= render Navigation::BarComponent.new %>
 
   <main id="main" tabindex="-1">
-  <section class="home-hero">
-    <div class="glow" aria-hidden="true">
-      <div class="blob-a"></div>
-      <div class="blob-b"></div>
+  <section class="home-hero" aria-labelledby="home-hero-heading">
+    <div class="backdrop" aria-hidden="true">
+      <%= image_tag "home-hero-river.jpg", alt: "", width: 1600, height: 1200, fetchpriority: "high", decoding: "async" %>
     </div>
 
     <div class="inner">
       <div class="intro">
-        <div class="live-pill">
+        <p class="live-pill">
           <span class="dot" aria-hidden="true"></span>
           <span>Live data from <%= number_with_delimiter(@stats[:station_count]) %>+ stations</span>
-        </div>
-        <h1>
-          <span>Monitor water levels </span><br />
-          <span class="accent">in real-time</span>
+        </p>
+        <h1 id="home-hero-heading">
+          Monitor water levels <span class="accent">in real-time</span>
         </h1>
-        <p>
+        <p class="lede">
           Streamflow data, gauge heights, and temperature readings for streams, rivers, lakes, and reservoirs across the United States.
         </p>
-      </div>
 
-      <div
-        class="home-search"
-        data-controller="station-search"
-        data-station-search-dialog-outlet="#home-geolocation-dialog"
-        data-station-search-search-url-value="<%= search_api_map_stations_path %>"
-        data-station-search-nearest-url-value="<%= nearest_api_map_stations_path %>"
-        data-station-search-map-url-value="<%= map_path %>"
-      >
-        <div class="search-stack">
-          <div class="search-shell">
-            <div class="search-row">
-              <button
-                type="button"
-                class="locate-btn"
-                data-action="station-search#locate"
-                data-station-search-target="locateButton"
-                aria-label="Use my location"
-                title="Uses your location once to retrieve the nearest station."
-              >
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
-              </button>
-              <input
-                type="search"
-                id="home-search-input"
-                placeholder="Search by station name, river, state, or ZIP..."
-                autocomplete="off"
-                role="combobox"
-                aria-expanded="false"
-                aria-haspopup="listbox"
-                aria-autocomplete="list"
-                aria-controls="home-search-results"
-                data-station-search-target="input"
-                data-action="input->station-search#search keydown->station-search#keydown"
-                aria-label="Search stations"
-              >
-              <button
-                type="button"
-                class="search-btn"
-                data-action="station-search#submit"
-                aria-label="Search"
-              >
-                <svg class="search-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
-                <span class="search-btn-label">Search</span>
-              </button>
+        <div
+          class="home-search"
+          data-controller="station-search"
+          data-station-search-dialog-outlet="#home-geolocation-dialog"
+          data-station-search-search-url-value="<%= search_api_map_stations_path %>"
+          data-station-search-nearest-url-value="<%= nearest_api_map_stations_path %>"
+          data-station-search-map-url-value="<%= map_path %>"
+        >
+          <div class="search-stack">
+            <div class="search-shell">
+              <div class="search-row">
+                <button
+                  type="button"
+                  class="locate-btn"
+                  data-action="station-search#locate"
+                  data-station-search-target="locateButton"
+                  aria-label="Use my location"
+                  title="Uses your location once to retrieve the nearest station."
+                >
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                </button>
+                <input
+                  type="search"
+                  id="home-search-input"
+                  placeholder="Search stations..."
+                  autocomplete="off"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-haspopup="listbox"
+                  aria-autocomplete="list"
+                  aria-controls="home-search-results"
+                  data-station-search-target="input"
+                  data-action="input->station-search#search keydown->station-search#keydown"
+                  aria-label="Search stations"
+                >
+                <button
+                  type="button"
+                  class="search-btn"
+                  data-action="station-search#submit"
+                  aria-label="Search"
+                >
+                  <svg class="search-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                  </svg>
+                  <span class="search-btn-label">Search</span>
+                </button>
+              </div>
             </div>
+
+            <div
+              id="home-search-results"
+              class="autocomplete"
+              role="listbox"
+              aria-label="Station search results"
+              data-station-search-target="results"
+              hidden
+            ></div>
+            <div class="sr-only" data-station-search-target="status" role="status" aria-live="polite" aria-atomic="true"></div>
           </div>
 
-          <div
-            id="home-search-results"
-            class="autocomplete"
-            role="listbox"
-            aria-label="Station search results"
-            data-station-search-target="results"
-            hidden
-          ></div>
-          <div class="sr-only" data-station-search-target="status" role="status" aria-live="polite" aria-atomic="true"></div>
+          <%= render Geolocation::ErrorDialogComponent.new(id: "home-geolocation-dialog") %>
         </div>
+      </div>
 
-        <div class="popular-chips">
-          <span>Popular:</span>
-          <% @popular_regions.each do |region| %>
-            <a href="#<%= region.key %>"><%= region.name %></a>
+      <aside class="home-stats" aria-labelledby="home-stats-heading">
+        <h2 id="home-stats-heading">Monitoring the nation's waterways</h2>
+        <p class="lede">Real-time data collected from USGS monitoring stations across all 50 states.</p>
+
+        <div class="stats-grid">
+          <article>
+            <p class="value"><%= number_with_delimiter(@stats[:station_count]) %></p>
+            <p class="label">Active stations</p>
+          </article>
+
+          <article>
+            <p class="value"><%= number_to_human(@stats[:measurement_count], precision: 2, significant: true, units: { thousand: "K", million: "M", billion: "B" }, format: "%n%u") %></p>
+            <p class="label">Total measurements</p>
+          </article>
+
+          <article>
+            <p class="value"><%= number_with_delimiter(@stats[:updates_today]) %></p>
+            <p class="label">Updates today</p>
+          </article>
+
+          <%= link_to alerts_path, class: "stat-card" do %>
+            <p class="value<%= " alert" if @stats[:flood_alert_count].to_i.positive? %>"><%= number_with_delimiter(@stats[:flood_alert_count]) %></p>
+            <p class="label">Flood alerts <span class="go" aria-hidden="true">&rarr;</span></p>
           <% end %>
         </div>
-
-        <%= render Geolocation::ErrorDialogComponent.new(id: "home-geolocation-dialog") %>
-      </div>
+      </aside>
     </div>
-  </section>
 
-  <section class="home-stats" aria-labelledby="home-stats-heading">
-    <div class="inner">
-      <div class="stats-header">
-        <div>
-          <p class="eyebrow">Live Network</p>
-          <h2 id="home-stats-heading">Monitoring the nation's waterways</h2>
-        </div>
-        <p class="lede">Real-time data collected from USGS monitoring stations across all 50 states.</p>
-      </div>
-
-      <div class="stats-grid">
-        <article>
-          <div class="icon cyan" aria-hidden="true">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-          </div>
-          <p class="value"><%= number_with_delimiter(@stats[:station_count]) %></p>
-          <p class="label">Active stations</p>
-        </article>
-
-        <article>
-          <div class="icon blue" aria-hidden="true">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-            </svg>
-          </div>
-          <p class="value"><%= number_to_human(@stats[:measurement_count], precision: 2, significant: true, units: { thousand: "K", million: "M", billion: "B" }) %></p>
-          <p class="label">Total measurements</p>
-        </article>
-
-        <article>
-          <div class="icon violet" aria-hidden="true">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-          </div>
-          <p class="value"><%= number_with_delimiter(@stats[:updates_today]) %></p>
-          <p class="label">Updates today</p>
-        </article>
-
-        <%= link_to alerts_path, class: "stat-card" do %>
-          <div class="icon rose" aria-hidden="true">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"></path>
-            </svg>
-          </div>
-          <p class="value<%= " alert" if @stats[:flood_alert_count].to_i.positive? %>"><%= number_with_delimiter(@stats[:flood_alert_count]) %></p>
-          <p class="label">Flood alerts</p>
-        <% end %>
-      </div>
-    </div>
+    <p class="photo-credit">Photo by Mark McGregor (Unsplash)</p>
   </section>
 
   <section class="home-trends" id="home-trends" aria-labelledby="home-trends-heading">
     <% band_hours = TrendHighlights::PRIOR_BAND.in_hours.to_i %>
     <div class="inner">
-      <div class="trends-header">
-        <div>
-          <p class="eyebrow">Trends</p>
-          <h2 id="home-trends-heading">Where the water is moving</h2>
-        </div>
+      <header class="section-header">
+        <h2 id="home-trends-heading">Where the water is moving</h2>
         <p class="lede">Largest rises in the last 24 hours, and stations above every annual peak we have on file.</p>
-      </div>
+      </header>
 
       <div class="trends-grid">
         <article id="rising-fastest" tabindex="-1">
           <h3>Rising fastest</h3>
-          <p>
+          <p class="note">
             Prior reading from <%= 24 - band_hours %> to <%= 24 + band_hours %> hours before the latest tip.
             Tips older than <%= TrendHighlights::TIP_MAX_AGE.in_hours.to_i %> hours are left off.
           </p>
 
-          <h4>Gage height</h4>
-          <%= render "home/trend_rows", rows: @trends[:stage_movers], mode: :stage, empty_message: "No gage height rises in the last 24 hours." %>
+          <div class="trend-groups">
+            <div>
+              <h4>Gage height</h4>
+              <%= render "home/trend_rows", rows: @trends[:stage_movers], mode: :stage, empty_message: "No gage height rises in the last 24 hours." %>
+            </div>
 
-          <h4>Streamflow</h4>
-          <%= render "home/trend_rows",
-                rows: @trends[:discharge_movers],
-                mode: :discharge,
-                empty_message: "No streamflow rises in the last 24 hours. Rises count when the earlier reading was at least #{TrendHighlights::DISCHARGE_PRIOR_FLOOR} ft³/s." %>
+            <div>
+              <h4>Streamflow</h4>
+              <%= render "home/trend_rows",
+                    rows: @trends[:discharge_movers],
+                    mode: :discharge,
+                    empty_message: "No streamflow rises in the last 24 hours. Rises count when the earlier reading was at least #{TrendHighlights::DISCHARGE_PRIOR_FLOOR} ft³/s." %>
+            </div>
+          </div>
         </article>
 
         <article id="new-highs" tabindex="-1">
           <h3>New highs</h3>
-          <p>
+          <p class="note">
             Latest reading above every annual peak we have on file, for series with at least
             <%= TrendHighlights::RECORD_MIN_WATER_YEARS %> water years of peaks.
           </p>
@@ -208,15 +176,12 @@
 
   <section class="home-popular" aria-labelledby="home-popular-heading">
     <div class="inner">
-      <div class="popular-header">
-        <div>
-          <p class="eyebrow">Popular</p>
-          <h2 id="home-popular-heading">Well-known waterways</h2>
-        </div>
+      <header class="section-header">
+        <h2 id="home-popular-heading">Well-known waterways</h2>
         <p class="lede">Major measuring points for streams, rivers, lakes, and reservoirs across the United States.</p>
-      </div>
+      </header>
 
-      <div class="popular-grid">
+      <div class="popular-list">
         <% @popular_regions.each do |region| %>
           <%
             state_links = region.stations
@@ -224,8 +189,18 @@
               .uniq(&:first)
           %>
           <article id="<%= region.key %>" tabindex="-1">
-            <h3><%= region.name %></h3>
-            <p><%= region.blurb %></p>
+            <div class="region">
+              <h3><%= region.name %></h3>
+              <p><%= region.blurb %></p>
+              <% if state_links.any? %>
+                <div class="state-links">
+                  <% state_links.each do |state_code, state_name| %>
+                    <%= link_to "View #{state_name} stations", state_gauges_path(state_code), class: "state-link" %>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+
             <% if region.stations.any? %>
               <ul>
                 <% region.stations.each do |station| %>
@@ -237,13 +212,6 @@
                   </li>
                 <% end %>
               </ul>
-              <% if state_links.any? %>
-                <div class="state-links">
-                  <% state_links.each do |state_code, state_name| %>
-                    <%= link_to "View #{state_name} stations", state_gauges_path(state_code), class: "state-link" %>
-                  <% end %>
-                </div>
-              <% end %>
             <% else %>
               <p class="empty">Stations for this region will appear after catalog sync.</p>
             <% end %>

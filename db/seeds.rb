@@ -6,3 +6,4 @@
 #   bin/rails db:seed
 #
 load Rails.root.join("db/seeds/demo_state.rb")
+load Rails.root.join("db/seeds/popular_waterways.rb")
