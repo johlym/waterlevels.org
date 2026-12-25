@@ -14,7 +14,7 @@
     }
 
     .blob-b {
-      @apply absolute -bottom-1/2 right-1/4 size-96 rounded-full bg-blue-500/5 blur-3xl;
+      @apply absolute -bottom-1/2 right-1/4 size-96 rounded-full bg-cyan-500/5 blur-3xl;
     }
   }
 
@@ -34,7 +34,7 @@
     @apply mt-6 max-w-[20ch] text-balance font-display text-4xl font-semibold tracking-tight text-white md:text-5xl;
 
     .accent {
-      @apply bg-linear-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent;
+      @apply text-cyan-300;
     }
   }
 
@@ -78,7 +78,7 @@
     @apply mt-6 text-balance font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl;
 
     .accent {
-      @apply bg-linear-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent;
+      @apply text-cyan-300;
     }
   }
 
