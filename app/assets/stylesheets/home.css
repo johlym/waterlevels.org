@@ -49,7 +49,7 @@
   }
 
   .photo-credit {
-    @apply pointer-events-none absolute right-6 bottom-4 z-10 m-0 mt-0 text-xs text-zinc-400/80 lg:right-10;
+    @apply pointer-events-none absolute right-6 bottom-4 z-10 m-0 mt-0 text-xs text-zinc-300 lg:right-10;
     text-shadow: 0 1px 2px rgb(9 9 11 / 0.8);
   }
 
@@ -105,7 +105,7 @@
     @apply rounded-sm transition-colors;
 
     .go {
-      @apply text-zinc-500 transition-transform duration-300 ease-(--ease-out-soft);
+      @apply text-zinc-400 transition-transform duration-300 ease-(--ease-out-soft);
     }
 
     &:hover {
@@ -176,7 +176,7 @@
   }
 
   .note {
-    @apply mt-2 max-w-[56ch] text-sm leading-relaxed text-zinc-500;
+    @apply mt-2 max-w-[56ch] text-sm leading-relaxed text-zinc-400;
   }
 
   .trend-groups {
@@ -207,14 +207,14 @@
     }
 
     .meta {
-      @apply mt-0.5 block font-mono text-xs text-zinc-500;
+      @apply mt-0.5 block font-mono text-xs text-zinc-400;
     }
 
     .reading {
       @apply flex flex-col items-end font-mono text-sm text-cyan-300 tabular-nums;
 
       .sub {
-        @apply text-xs text-zinc-500;
+        @apply text-xs text-zinc-400;
       }
 
       &.is-record {
@@ -289,7 +289,7 @@
     }
 
     .meta {
-      @apply font-mono text-xs text-zinc-500;
+      @apply font-mono text-xs text-zinc-400;
     }
 
     &:hover .name {

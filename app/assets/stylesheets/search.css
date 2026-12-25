@@ -14,7 +14,7 @@
   }
 
   input {
-    @apply w-full min-w-0 bg-transparent px-1 py-3 text-base text-white outline-none placeholder:text-zinc-400;
+    @apply w-full min-w-0 bg-transparent px-1 py-3 text-base text-white placeholder:text-zinc-400;
   }
 
   .locate-btn {
