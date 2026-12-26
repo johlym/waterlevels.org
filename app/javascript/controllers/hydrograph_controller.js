@@ -223,7 +223,7 @@ export default class extends Controller {
     const url = URL.createObjectURL(blob)
     const link = document.createElement("a")
     link.href = url
-    link.download = `waterlevels-${day.key}.csv`
+    link.download = `waterpulse-${day.key}.csv`
     link.click()
     URL.revokeObjectURL(url)
   }

@@ -131,7 +131,7 @@ class AccessibilitySmokeTest < ActionDispatch::IntegrationTest
     assert_includes response.body, 'aria-invalid="true"'
     assert_includes response.body, 'id="contact-name-error"'
     assert_includes response.body, 'aria-describedby="contact-name-error"'
-    assert_includes response.body, "Email contact@waterlevels.org"
+    assert_includes response.body, "Email contact@waterpulse.org"
     assert_includes response.body, "<legend>Bot check</legend>"
     assert_includes response.body, "(required)"
     assert_not_includes response.body, 'aria-label="Bot check"'

@@ -17,7 +17,7 @@ class ContactsControllerTest < ActionDispatch::IntegrationTest
     ActionController::Base.allow_forgery_protection = true
     get contact_path
     assert_response :success
-    assert_includes response.headers["Set-Cookie"].to_s, "_waterlevels_session"
+    assert_includes response.headers["Set-Cookie"].to_s, "_waterpulse_session"
     assert_includes response.body, 'name="csrf-token"'
   ensure
     ActionController::Base.allow_forgery_protection = previous
@@ -95,6 +95,6 @@ class ContactsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_content
     assert_includes response.body, 'aria-invalid="true"'
     assert_includes response.body, "contact-email-error"
-    assert_includes response.body, "Email contact@waterlevels.org"
+    assert_includes response.body, "Email contact@waterpulse.org"
   end
 end

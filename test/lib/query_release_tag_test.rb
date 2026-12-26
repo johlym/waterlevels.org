@@ -41,7 +41,7 @@ class QueryReleaseTagTest < ActiveSupport::TestCase
       with_query_log_tags do
         sql = probe_sql
         assert_equal 1, probe_result
-        assert_includes sql, "/*application='Waterlevels',release='Release%20v87'*/"
+        assert_includes sql, "/*application='Waterpulse',release='Release%20v87'*/"
       end
     end
   end
@@ -50,7 +50,7 @@ class QueryReleaseTagTest < ActiveSupport::TestCase
     with_heroku_release(nil) do
       with_query_log_tags do
         sql = probe_sql
-        assert_includes sql, "/*application='Waterlevels'*/"
+        assert_includes sql, "/*application='Waterpulse'*/"
         refute_includes sql, "release="
       end
     end

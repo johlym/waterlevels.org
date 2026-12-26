@@ -1,6 +1,6 @@
 <% set_meta_tags(
   title: "Unsubscribe",
-  description: "Confirm unsubscribing from WaterLevels.org email alerts.",
+  description: "Confirm unsubscribing from WaterPulse.org email alerts.",
   noindex: true,
   nofollow: true
 ) %>
@@ -21,7 +21,7 @@
           Other watched stations stay subscribed.
         </p>
       <% else %>
-        <p>Unsubscribe from <strong>all</strong> WaterLevels.org email alerts?</p>
+        <p>Unsubscribe from <strong>all</strong> WaterPulse.org email alerts?</p>
       <% end %>
 
       <%= form_with url: subscriptions_unsubscribe_path(token: @raw_token), method: :post, data: { turbo: false } do %>

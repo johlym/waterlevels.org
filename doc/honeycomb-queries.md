@@ -1,4 +1,4 @@
-# Honeycomb query guide (WaterLevels.org)
+# Honeycomb query guide (WaterPulse.org)
 
 Dataset: **`waterlevels-org`** (from `OTEL_SERVICE_NAME`, override the board with `HONEYCOMB_DATASET`).
 

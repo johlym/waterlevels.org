@@ -6,7 +6,7 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern, unless: :skip_modern_browser_gate?
 
   # Public HTML is meant to be edge-cached. Loading the Rails session writes
-  # `_waterlevels_session`, and Cloudflare treats Set-Cookie as BYPASS. Skip the
+  # `_waterpulse_session`, and Cloudflare treats Set-Cookie as BYPASS. Skip the
   # session unless a controller opts in (contact form CSRF + flash today).
   # First-party `/api/*` JSON is Redis-cached and returned private/no-store.
   before_action :skip_session_unless_needed

@@ -5,35 +5,35 @@ class Mcp::AuthTest < ActiveSupport::TestCase
   FRONT_DOOR = "mcp-auth-front-door"
 
   setup do
-    @previous = ENV["WATERLEVELS_MCP_TOKEN"]
-    @previous_front_door = ENV["WATERLEVELS_MCP_FRONT_DOOR"]
-    ENV["WATERLEVELS_MCP_FRONT_DOOR"] = FRONT_DOOR
+    @previous = ENV["WATERPULSE_MCP_TOKEN"]
+    @previous_front_door = ENV["WATERPULSE_MCP_FRONT_DOOR"]
+    ENV["WATERPULSE_MCP_FRONT_DOOR"] = FRONT_DOOR
   end
 
   teardown do
-    restore_env("WATERLEVELS_MCP_TOKEN", @previous)
-    restore_env("WATERLEVELS_MCP_FRONT_DOOR", @previous_front_door)
+    restore_env("WATERPULSE_MCP_TOKEN", @previous)
+    restore_env("WATERPULSE_MCP_FRONT_DOOR", @previous_front_door)
   end
 
   test "unset or short token or front door is not configured" do
-    ENV.delete("WATERLEVELS_MCP_TOKEN")
+    ENV.delete("WATERPULSE_MCP_TOKEN")
     assert_not Mcp::Auth.configured?
 
-    ENV["WATERLEVELS_MCP_TOKEN"] = "secret"
+    ENV["WATERPULSE_MCP_TOKEN"] = "secret"
     assert_not Mcp::Auth.configured?
     assert_not Mcp::Auth.bearer_matches?("Bearer secret")
 
-    ENV["WATERLEVELS_MCP_TOKEN"] = TOKEN
-    ENV.delete("WATERLEVELS_MCP_FRONT_DOOR")
+    ENV["WATERPULSE_MCP_TOKEN"] = TOKEN
+    ENV.delete("WATERPULSE_MCP_FRONT_DOOR")
     assert_not Mcp::Auth.configured?
 
-    ENV["WATERLEVELS_MCP_FRONT_DOOR"] = "too-short"
+    ENV["WATERPULSE_MCP_FRONT_DOOR"] = "too-short"
     assert_not Mcp::Auth.configured?
     assert_not Mcp::Auth.front_door_matches?("too-short")
   end
 
   test "bearer scheme is case-insensitive and digests are compared" do
-    ENV["WATERLEVELS_MCP_TOKEN"] = TOKEN
+    ENV["WATERPULSE_MCP_TOKEN"] = TOKEN
 
     assert Mcp::Auth.configured?
     assert Mcp::Auth.bearer_matches?("Bearer #{TOKEN}")

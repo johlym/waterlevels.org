@@ -1,6 +1,6 @@
 <% set_meta_tags(
   title: "FAQ",
-  description: "Answers about WaterLevels.org: USGS observations, National Weather Service flood categories and stages, optional email alerts, update frequency, and how to use the map, alerts, and station pages."
+  description: "Answers about WaterPulse.org: USGS observations, National Weather Service flood categories and stages, optional email alerts, update frequency, and how to use the map, alerts, and station pages."
 ) %>
 
 <div class="app-shell">
@@ -24,7 +24,7 @@
         <span class="accent">questions</span>
       </h1>
       <p class="lede">
-        What WaterLevels.org is, where USGS readings and NWS flood data come from, how often they update, how optional email alerts work, and what common hydrology terms mean on the map, flood alerts list, and station pages.
+        What WaterPulse.org is, where USGS readings and NWS flood data come from, how often they update, how optional email alerts work, and what common hydrology terms mean on the map, flood alerts list, and station pages.
       </p>
     </div>
   </section>
@@ -110,14 +110,14 @@
         <section class="faq-section" data-faq-target="section" data-faq-category-param="general" aria-labelledby="faq-general-heading">
           <h2 id="faq-general-heading">General</h2>
           <div class="faq-list">
-            <%= render "pages/faq_item", question: "What is WaterLevels.org?", id: "what-is" do %>
+            <%= render "pages/faq_item", question: "What is WaterPulse.org?", id: "what-is" do %>
               <p>
-                WaterLevels.org is an independent site that maps USGS water-monitoring locations and selected Bureau of Reclamation, U.S. Army Corps of Engineers, National Weather Service (NWPS), and California Data Exchange Center gauges, and presents streamflow, water level (gage height or reservoir elevation), and water temperature in a browsable map, state directories, and station detail pages. When a National Weather Service forecast point is linked to a USGS gauge, we also show flood categories and stage thresholds—including on the
+                WaterPulse.org is an independent site that maps USGS water-monitoring locations and selected Bureau of Reclamation, U.S. Army Corps of Engineers, National Weather Service (NWPS), and California Data Exchange Center gauges, and presents streamflow, water level (gage height or reservoir elevation), and water temperature in a browsable map, state directories, and station detail pages. When a National Weather Service forecast point is linked to a USGS gauge, we also show flood categories and stage thresholds—including on the
                 <%= link_to "flood alerts list", alerts_path %>.
               </p>
             <% end %>
 
-            <%= render "pages/faq_item", question: "Is WaterLevels.org free?", id: "is-free" do %>
+            <%= render "pages/faq_item", question: "Is WaterPulse.org free?", id: "is-free" do %>
               <p>
                 Yes. The map, state listings, flood alerts list, station pages, charts, and CSV exports on gauge pages are free to use. Optional email alerts for stations you watch are also free. There are no paid tiers.
               </p>
@@ -125,7 +125,7 @@
 
             <%= render "pages/faq_item", question: "Is this an official USGS, USBR, USACE, or NWS website?", id: "official-usgs" do %>
               <p>
-                No. WaterLevels.org is a personal project by <%= new_tab_link_to "Johnathan Lyman", "https://johnathan.org" %>. It is not affiliated with, endorsed by, or operated by the USGS, the Bureau of Reclamation, the U.S. Army Corps of Engineers, the National Weather Service, NOAA, the Department of the Interior, or the Department of Defense. For the authoritative hydrologic record at any station, use the official agency page linked from each gauge. For official flood forecasts and watches/warnings, use
+                No. WaterPulse.org is a personal project by <%= new_tab_link_to "Johnathan Lyman", "https://johnathan.org" %>. It is not affiliated with, endorsed by, or operated by the USGS, the Bureau of Reclamation, the U.S. Army Corps of Engineers, the National Weather Service, NOAA, the Department of the Interior, or the Department of Defense. For the authoritative hydrologic record at any station, use the official agency page linked from each gauge. For official flood forecasts and watches/warnings, use
                 <%= new_tab_link_to "water.noaa.gov", "https://water.noaa.gov/" %>
                 and local NWS products.
               </p>
@@ -192,7 +192,7 @@
                 use the stored category, the more severe of the NWPS observed category and the NWPS forecast category. A forecast can list a station before the gage height reaches that stage. The alerts list includes stations at action stage or above. Thresholds also appear as hydrograph markers.
               </p>
               <p>
-                WaterLevels.org is not a warning system. Confirm flood conditions against official NWS products on
+                WaterPulse.org is not a warning system. Confirm flood conditions against official NWS products on
                 <%= new_tab_link_to "water.noaa.gov", "https://water.noaa.gov/" %>
                 and local emergency authorities when safety decisions matter.
               </p>
@@ -206,7 +206,7 @@
 
             <%= render "pages/faq_item", question: "How often is the data updated?", id: "update-frequency" do %>
               <p>
-                Most USGS continuous stations report on the order of every 15 minutes, but remote sites can report less often. WaterLevels.org refreshes latest observations and NWPS flood categories on a schedule and serves cached pages, so the number or flood status you see can lag the live USGS or NWPS feed by minutes to hours—and occasionally longer if a sync has not completed.
+                Most USGS continuous stations report on the order of every 15 minutes, but remote sites can report less often. WaterPulse.org refreshes latest observations and NWPS flood categories on a schedule and serves cached pages, so the number or flood status you see can lag the live USGS or NWPS feed by minutes to hours—and occasionally longer if a sync has not completed.
               </p>
               <p>
                 Each station page shows the timestamp of the latest observation we have stored so you can judge freshness.
@@ -267,7 +267,7 @@
                 <li><span class="emphasis">Red</span> — major flooding</li>
               </ul>
               <p>
-                Stations without an NWPS match still appear with USGS data but without a flood-category color. WaterLevels.org is not a warning system—confirm against official NWS and USGS products when safety decisions matter. See also
+                Stations without an NWPS match still appear with USGS data but without a flood-category color. WaterPulse.org is not a warning system—confirm against official NWS and USGS products when safety decisions matter. See also
                 <%= link_to "What flood data do you show?", "#{faq_path}#flood-data" %>.
               </p>
             <% end %>
@@ -384,7 +384,7 @@
 
             <%= render "pages/faq_item", question: "Are these official flood warnings?", id: "email-warnings" do %>
               <p>
-                No. WaterLevels.org emails are informational only and are not watches, warnings, or emergency alerts. Confirm conditions against official NWS products on
+                No. WaterPulse.org emails are informational only and are not watches, warnings, or emergency alerts. Confirm conditions against official NWS products on
                 <%= new_tab_link_to "water.noaa.gov", "https://water.noaa.gov/" %>
                 and local emergency authorities when safety decisions matter. See also
                 <%= link_to "What flood data do you show?", "#{faq_path}#flood-data" %>.
@@ -426,14 +426,14 @@
                 <li><span class="emphasis">Major</span> — extensive inundation, significant evacuations, and/or significant infrastructure impacts</li>
               </ul>
               <p>
-                Thresholds are location-specific stage heights (often in feet of gage height) published by NWS for each forecast point. On WaterLevels.org they appear as station badges, hydrograph markers, and map colors when an NWPS match exists. Exact definitions and impacts are on
+                Thresholds are location-specific stage heights (often in feet of gage height) published by NWS for each forecast point. On WaterPulse.org they appear as station badges, hydrograph markers, and map colors when an NWPS match exists. Exact definitions and impacts are on
                 <%= new_tab_link_to "water.noaa.gov", "https://water.noaa.gov/" %>.
               </p>
             <% end %>
 
             <%= render "pages/faq_item", question: "What is a USGS site number?", id: "site-number" do %>
               <p>
-                Every USGS monitoring location has a numeric site identifier (for example, 12113000). WaterLevels.org URLs use that number plus a readable slug, such as
+                Every USGS monitoring location has a numeric site identifier (for example, 12113000). WaterPulse.org URLs use that number plus a readable slug, such as
                 <code>/gauges/wa/12113000-green-river-near-auburn</code>.
                 Use the site number when contacting us or looking up the same station on USGS.
               </p>

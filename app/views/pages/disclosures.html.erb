@@ -1,6 +1,6 @@
 <% set_meta_tags(
   title: "Data disclosures",
-  description: "Where WaterLevels.org water data comes from, what we store and how we use it, how often it updates, and what we collect when you search, use your location, or subscribe to email alerts."
+  description: "Where WaterPulse.org water data comes from, what we store and how we use it, how often it updates, and what we collect when you search, use your location, or subscribe to email alerts."
 ) %>
 
 <div class="app-shell">
@@ -19,7 +19,7 @@
         <span class="accent">agency water data</span>
       </h1>
       <p class="lede">
-        WaterLevels.org is an independent site that republishes selected public water monitoring data from the U.S. Geological Survey, curated reservoir elevations from the U.S. Bureau of Reclamation (RISE), the U.S. Army Corps of Engineers (CWMS), and the California Data Exchange Center (CDEC), selected National Weather Service NWPS gauges without a USGS site id, plus flood categories and stage thresholds from NWPS when available. This page explains where that data comes from, what we keep, how we use it, and what it is not. It also covers the information we collect from you when you search, center the map, or subscribe to email alerts.
+        WaterPulse.org is an independent site that republishes selected public water monitoring data from the U.S. Geological Survey, curated reservoir elevations from the U.S. Bureau of Reclamation (RISE), the U.S. Army Corps of Engineers (CWMS), and the California Data Exchange Center (CDEC), selected National Weather Service NWPS gauges without a USGS site id, plus flood categories and stage thresholds from NWPS when available. This page explains where that data comes from, what we keep, how we use it, and what it is not. It also covers the information we collect from you when you search, center the map, or subscribe to email alerts.
       </p>
     </div>
   </section>
@@ -29,7 +29,7 @@
       <section aria-labelledby="source-heading">
         <h2 id="source-heading">Data sources</h2>
         <p>
-          Nearly all stream and lake observation values shown on WaterLevels.org come from the
+          Nearly all stream and lake observation values shown on WaterPulse.org come from the
           <%= new_tab_link_to "USGS Water Data APIs", "https://api.waterdata.usgs.gov/" %>
           (OGC API–Features services operated by the USGS). Site identity, coordinates, and official station pages for those gauges are likewise USGS products.
         </p>
@@ -66,10 +66,10 @@
           We ask NLDI which NWIS sites lie along the flowpath within about 80 kilometers, then keep the closest matches we already index. Nearby stations are not an agency product: we compute them from the coordinates stored with each gauge.
         </p>
         <p>
-          USGS, USBR, USACE, and NWS products are U.S. government work. CDEC products are California state government work, operated by the California Department of Water Resources. WaterLevels.org is a personal project by <%= new_tab_link_to "Johnathan Lyman", "https://johnathan.org" %>. It is not affiliated with, endorsed by, or operated by the USGS, the Bureau of Reclamation, the U.S. Army Corps of Engineers, the National Weather Service, NOAA, the Department of the Interior, the Department of Defense, or the California Department of Water Resources. It consumes public APIs and presents a subset of that data for browsing and reference.
+          USGS, USBR, USACE, and NWS products are U.S. government work. CDEC products are California state government work, operated by the California Department of Water Resources. WaterPulse.org is a personal project by <%= new_tab_link_to "Johnathan Lyman", "https://johnathan.org" %>. It is not affiliated with, endorsed by, or operated by the USGS, the Bureau of Reclamation, the U.S. Army Corps of Engineers, the National Weather Service, NOAA, the Department of the Interior, the Department of Defense, or the California Department of Water Resources. It consumes public APIs and presents a subset of that data for browsing and reference.
         </p>
         <p>
-          For the authoritative hydrologic record at any station, use the official agency page linked from that WaterLevels.org station: typically
+          For the authoritative hydrologic record at any station, use the official agency page linked from that WaterPulse.org station: typically
           <%= new_tab_link_to "waterdata.usgs.gov", "https://waterdata.usgs.gov/" %>
           for USGS,
           <%= new_tab_link_to "data.usbr.gov", "https://data.usbr.gov/" %>
@@ -102,7 +102,7 @@
 
       <section aria-labelledby="how-used-heading">
         <h2 id="how-used-heading">How the data is used</h2>
-        <p>In practical terms, WaterLevels.org:</p>
+        <p>In practical terms, WaterPulse.org:</p>
         <ul>
           <li>Discovers active USGS sites from <code>latest-continuous</code> feeds for the parameter codes above, and stores monitoring-location metadata (name, site number, coordinates, state and county, and drainage area or hydrologic unit when the feed includes them) plus selected time-series metadata.</li>
           <li>Refreshes a curated allowlist of USBR, USACE, CDEC, and NWPS-only gauges from those agencies’ APIs. Stations outside the allowlist are not added.</li>
@@ -125,7 +125,7 @@
           USGS marks many real-time values as <span class="emphasis">provisional</span>. Provisional data can be revised, corrected, or removed after USGS review. Approved values are more stable but still subject to USGS publication practices. USBR, USACE, and CDEC elevations can also be revised by those agencies. NWPS observed stage that we store is treated as provisional because NWPS can update it. Flood categories and thresholds can change as conditions and forecasts update, including when a forecast category is more severe than the observed category.
         </p>
         <p>
-          WaterLevels.org is <span class="emphasis">not</span> a warning system and is not suitable as the sole source for flood response, navigation, engineering design, legal disputes, or other safety-critical decisions. Always confirm against the official agency page for that station and local emergency authorities when those decisions matter.
+          WaterPulse.org is <span class="emphasis">not</span> a warning system and is not suitable as the sole source for flood response, navigation, engineering design, legal disputes, or other safety-critical decisions. Always confirm against the official agency page for that station and local emergency authorities when those decisions matter.
         </p>
         <p>
           Gaps can appear when a sensor is offline, a parameter is discontinued, our sync lags, a station falls outside the site types or allowlists we keep, an NWPS or NLDI match is missing, or an agency rate limit or API error interrupts a refresh. “Stale” labels on the site mean our latest stored observation is older than our freshness threshold (currently one week), not necessarily that the source agency has stopped collecting data.
@@ -205,7 +205,7 @@
       <section aria-labelledby="contact-heading">
         <h2 id="contact-heading">Questions about a value</h2>
         <p>
-          If something looks wrong on WaterLevels.org, first check the official agency page linked from the station for hydrologic values, or
+          If something looks wrong on WaterPulse.org, first check the official agency page linked from the station for hydrologic values, or
           <%= new_tab_link_to "NWPS", "https://water.noaa.gov/" %>
           for flood category and stage thresholds. If the official source and this site disagree, treat the official source as correct and
           <%= link_to "contact us", contact_path %>
