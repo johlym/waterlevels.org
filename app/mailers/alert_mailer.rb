@@ -33,6 +33,7 @@ class AlertMailer < ApplicationMailer
   end
 
   def flood_category_change
+    prepare_alert_unsubscribe!("flood_category_change")
     @from_category = params[:from_category]
     @to_category = params[:to_category]
     @observed_at = params[:observed_at]
@@ -44,6 +45,7 @@ class AlertMailer < ApplicationMailer
   end
 
   def threshold_crossed
+    prepare_alert_unsubscribe!("threshold")
     @parameter = params[:parameter]
     @value = params[:value]
     @op = params[:op]
@@ -58,6 +60,7 @@ class AlertMailer < ApplicationMailer
   end
 
   def daily_digest
+    prepare_alert_unsubscribe!("digest")
     @snapshots = Array(params[:snapshots])
     mail(
       to: @subscriber.email,
@@ -91,13 +94,14 @@ class AlertMailer < ApplicationMailer
     @unsubscribe_watch_url = unsubscribe_url(scope: "watch", watch_id: @station_watch&.id) if @station_watch
   end
 
-  def unsubscribe_url(scope:, watch_id: nil)
+  def unsubscribe_url(scope:, watch_id: nil, kind: nil)
     return if @unsubscribe_token.blank?
 
     subscriptions_unsubscribe_url(
       token: @unsubscribe_token,
       scope: scope,
-      watch_id: watch_id
+      watch_id: watch_id,
+      kind: kind
     )
   end
 
@@ -126,11 +130,24 @@ class AlertMailer < ApplicationMailer
   end
 
   def stub_phase_f!(label)
+    prepare_alert_unsubscribe!(action_name)
     @phase_f_label = label
     @station_url = gauge_url_for(@location)
     mail(
       to: @subscriber.email,
       subject: "#{label} alert (preview) — WaterLevels.org"
     )
+  end
+
+  def prepare_alert_unsubscribe!(kind)
+    @alert_kind = kind
+    @alert_kind_label = AlertRuleKinds.unsubscribe_label(kind)
+    return if @alert_kind_label.blank?
+
+    if kind == "digest"
+      @unsubscribe_kind_url = unsubscribe_url(scope: "digest")
+    elsif @station_watch.present?
+      @unsubscribe_kind_url = unsubscribe_url(scope: "kind", watch_id: @station_watch.id, kind: kind)
+    end
   end
 end

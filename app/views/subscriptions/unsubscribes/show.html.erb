@@ -14,14 +14,25 @@
     </div>
 
     <div class="prose-page">
-      <% if @scope == "watch" && @watch %>
+      <% if @scope == "kind" && @watch && @kind.present? %>
+        <p>
+          Stop <strong><%= AlertRuleKinds.unsubscribe_label(@kind) %></strong>
+          for <strong><%= @watch.monitoring_location.display_name %></strong>?
+          Other alert types for this station stay on.
+        </p>
+      <% elsif @scope == "digest" %>
+        <p>
+          Stop the <strong>daily digest</strong>?
+          Station alerts stay on.
+        </p>
+      <% elsif @scope == "watch" && @watch %>
         <p>
           Stop email alerts for
           <strong><%= @watch.monitoring_location.display_name %></strong>?
           Other watched stations stay subscribed.
         </p>
       <% else %>
-        <p>Unsubscribe from <strong>all</strong> WaterLevels.org email alerts?</p>
+        <p>Unsubscribe from <strong>all stations</strong>?</p>
       <% end %>
 
       <%= form_with url: subscriptions_unsubscribe_path(token: @raw_token), method: :post, data: { turbo: false } do %>
@@ -29,7 +40,10 @@
         <% if @watch %>
           <%= hidden_field_tag :watch_id, @watch.id %>
         <% end %>
-        <%= submit_tag(@scope == "watch" ? "Unsubscribe from this station" : "Unsubscribe from all alerts", class: "btn-primary") %>
+        <% if @kind.present? %>
+          <%= hidden_field_tag :kind, @kind %>
+        <% end %>
+        <%= submit_tag(@submit_label, class: "btn-primary") %>
       <% end %>
 
       <p class="aside">
