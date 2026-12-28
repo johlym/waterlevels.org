@@ -1,6 +1,8 @@
 <%#
   Shared HTML footer for alert emails.
-  Expects: @manage_url, @unsubscribe_all_url, optional @unsubscribe_watch_url / @station_watch
+  Expects: @manage_url, @unsubscribe_all_url,
+  optional @unsubscribe_kind_url / @alert_kind_label,
+  optional @unsubscribe_watch_url / @station_watch
 %>
 <hr class="email-divider">
 <p class="muted">
@@ -10,16 +12,20 @@
   and your local NWS products.
 </p>
 <p class="muted">
-  <% if @manage_url.present? %>
-    <a href="<%= @manage_url %>">Manage preferences</a>
-  <% end %>
-  <% if @unsubscribe_all_url.present? %>
-    <% if @manage_url.present? %> · <% end %>
-    <a href="<%= @unsubscribe_all_url %>">Unsubscribe from all alerts</a>
+  <% links = [] %>
+  <% if @unsubscribe_kind_url.present? && @alert_kind_label.present? %>
+    <% links << link_to("Unsubscribe from #{@alert_kind_label}", @unsubscribe_kind_url) %>
   <% end %>
   <% if @unsubscribe_watch_url.present? && @station_watch.present? %>
-    · <a href="<%= @unsubscribe_watch_url %>">Unsubscribe from this station</a>
+    <% links << link_to("Unsubscribe from this station (all alert types)", @unsubscribe_watch_url) %>
   <% end %>
+  <% if @unsubscribe_all_url.present? %>
+    <% links << link_to("Unsubscribe from all stations", @unsubscribe_all_url) %>
+  <% end %>
+  <% if @manage_url.present? %>
+    <% links << link_to("Manage", @manage_url) %>
+  <% end %>
+  <%= safe_join(links, " · ") %>
 </p>
 <p class="muted-small">
   WaterLevels.org · <a href="https://johnathan.org" rel="noopener noreferrer">Johnathan Lyman</a>

@@ -1,11 +1,13 @@
 ---
 These messages are informational only. They are not National Weather Service watches, warnings, or official flood alerts. For official forecasts and warnings, use https://water.noaa.gov/ and your local NWS products.
 
-<% if @manage_url.present? %>Manage preferences: <%= @manage_url %>
+<% if @unsubscribe_kind_url.present? && @alert_kind_label.present? %>Unsubscribe from <%= @alert_kind_label %>: <%= @unsubscribe_kind_url %>
 <% end %>
-<% if @unsubscribe_all_url.present? %>Unsubscribe from all alerts: <%= @unsubscribe_all_url %>
+<% if @unsubscribe_watch_url.present? && @station_watch.present? %>Unsubscribe from this station (all alert types): <%= @unsubscribe_watch_url %>
 <% end %>
-<% if @unsubscribe_watch_url.present? && @station_watch.present? %>Unsubscribe from this station: <%= @unsubscribe_watch_url %>
+<% if @unsubscribe_all_url.present? %>Unsubscribe from all stations: <%= @unsubscribe_all_url %>
+<% end %>
+<% if @manage_url.present? %>Manage: <%= @manage_url %>
 <% end %>
 
 WaterLevels.org · Johnathan Lyman (https://johnathan.org)

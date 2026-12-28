@@ -87,7 +87,11 @@ class AlertMailerTest < ActionMailer::TestCase
 
     assert_match(/preferences/i, email.subject)
     assert_match(%r{/subscriptions/manage/}, email.html_part.body.to_s)
-    assert_match(/Unsubscribe from all/i, email.html_part.body.to_s)
+    html = email.html_part.body.to_s
+    assert_match(/Unsubscribe from all stations/i, html)
+    assert_match(/>Manage</, html)
+    assert_no_match(/Unsubscribe from this station/i, html)
+    assert_no_match(/Unsubscribe from flood category alerts/i, html)
   end
 
   test "flood_category_change" do
@@ -109,7 +113,12 @@ class AlertMailerTest < ActionMailer::TestCase
     body = email.html_part.body.to_s
     text = email.text_part.body.to_s
     assert_match(/minor/, body)
-    assert_match(/Unsubscribe from this station/i, body)
+    assert_match(/Unsubscribe from flood category alerts/i, body)
+    assert_match(/Unsubscribe from this station \(all alert types\)/i, body)
+    assert_match(/Unsubscribe from all stations/i, body)
+    assert_match(/>Manage</, body)
+    assert_match(/scope=kind/, body)
+    assert_match(/kind=flood_category_change/, body)
     assert_match(%r{/gauges/}, body)
     assert_match(%r{<a href="[^"]+/gauges/[^"]+"[^>]*>[^<]*Cedar River}, body)
     assert_flood_disclosure_once(body, text)
@@ -164,6 +173,8 @@ class AlertMailerTest < ActionMailer::TestCase
     text = email.text_part.body.to_s
     assert_match(/12\.4/, body)
     assert_match(/above/, body)
+    assert_match(/Unsubscribe from threshold alerts/i, body)
+    assert_match(/kind=threshold/, body)
     assert_match(%r{<a href="[^"]+/gauges/[^"]+"[^>]*>[^<]*Cedar River}, body)
     # Factory subscriber is America/New_York; 00:30 UTC is 7:30 PM EST the prior evening.
     assert_match(/7:30 PM EST on December 27, 2026/, body)
@@ -199,6 +210,9 @@ class AlertMailerTest < ActionMailer::TestCase
     html = email.html_part.body.to_s
     text = email.text_part.body.to_s
     assert_match(/digest/i, email.subject)
+    assert_match(/Unsubscribe from daily digest/i, html)
+    assert_match(/scope=digest/, html)
+    assert_no_match(/Unsubscribe from this station/i, html)
     assert_match(/5\.2/, html)
     assert_match(%r{<a href="#{Regexp.escape(url)}"[^>]*>[^<]*Cedar River}, html)
     assert_no_match(/Open station/i, html)
