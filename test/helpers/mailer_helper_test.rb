@@ -22,4 +22,20 @@ class MailerHelperTest < ActionView::TestCase
     assert_equal "ft", email_unit("ft")
     assert_nil email_unit(nil)
   end
+
+  test "email_timestamp uses the subscriber time zone when known" do
+    time = "2026-12-28T00:30:00Z"
+    assert_equal "4:30 PM PST on December 27, 2026", email_timestamp(time, time_zone: "America/Los_Angeles")
+    assert_equal "7:30 PM EST on December 27, 2026", email_timestamp(time, time_zone: "America/New_York")
+  end
+
+  test "email_timestamp falls back to UTC when the zone is unknown" do
+    time = Time.utc(2026, 12, 28, 0, 30, 0)
+    assert_equal "12:30 AM UTC on December 28, 2026", email_timestamp(time)
+    assert_equal "12:30 AM UTC on December 28, 2026", email_timestamp(time, time_zone: "Not/A_Zone")
+  end
+
+  test "email_timestamp leaves unparseable values unchanged" do
+    assert_equal "soon", email_timestamp("soon", time_zone: "America/Los_Angeles")
+  end
 end

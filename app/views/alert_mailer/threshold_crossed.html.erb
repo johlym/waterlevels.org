@@ -9,10 +9,8 @@
   <% end %>: <%= param_label %>
   crossed <%= (@op || "above").to_s %>
   <strong><%= @threshold %><%= " #{unit}" if unit.present? %></strong>
-  (observed <%= @value %><%= " #{unit}" if unit.present? %>)
-  <% if @observed_at.present? %>
-    at <%= @observed_at %>
-  <% end %>.
+  (observed <%= @value %><%= " #{unit}" if unit.present? %>)<% if @observed_at.present? %>
+    at <%= email_timestamp(@observed_at, time_zone: @subscriber&.time_zone) %><% end %>.
 </p>
 <% if @station_url.present? %>
   <p><a href="<%= @station_url %>">View station on WaterLevels.org</a></p>

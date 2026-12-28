@@ -107,10 +107,38 @@ class AlertMailerTest < ActionMailer::TestCase
     end
 
     body = email.html_part.body.to_s
+    text = email.text_part.body.to_s
     assert_match(/minor/, body)
     assert_match(/Unsubscribe from this station/i, body)
     assert_match(%r{/gauges/}, body)
     assert_match(%r{<a href="[^"]+/gauges/[^"]+"[^>]*>[^<]*Cedar River}, body)
+    assert_flood_disclosure_once(body, text)
+    # Factory subscriber is America/New_York; 12:00 UTC in August is 8:00 AM EDT.
+    assert_match(/8:00 AM EDT on August 29, 2026/, body)
+    assert_match(/8:00 AM EDT on August 29, 2026/, text)
+    assert_no_match(/2026-08-29 12:00 UTC/, body)
+  end
+
+  test "flood_category_change uses the subscriber local time and a single disclosure" do
+    @subscriber.update!(time_zone: "America/Los_Angeles")
+    email = AlertMailer.with(
+      subscriber: @subscriber,
+      station_watch: @watch,
+      location: @location,
+      from_category: "major",
+      to_category: "moderate",
+      observed_at: "2026-12-28T00:30:00Z",
+      manage_token: @manage,
+      unsubscribe_token: @unsub
+    ).flood_category_change
+
+    html = email.html_part.body.to_s
+    text = email.text_part.body.to_s
+    assert_flood_disclosure_once(html, text)
+    assert_match(/4:30 PM PST on December 27, 2026/, html)
+    assert_match(/4:30 PM PST on December 27, 2026/, text)
+    assert_no_match(/2026-12-28T00:30:00Z/, html)
+    assert_no_match(/2026-12-28T00:30:00Z/, text)
   end
 
   test "threshold_crossed" do
@@ -123,6 +151,7 @@ class AlertMailerTest < ActionMailer::TestCase
       value: 12.4,
       threshold: 12.0,
       unit: "ft",
+      observed_at: "2026-12-28T00:30:00Z",
       manage_token: @manage,
       unsubscribe_token: @unsub
     ).threshold_crossed
@@ -132,9 +161,14 @@ class AlertMailerTest < ActionMailer::TestCase
     end
 
     body = email.html_part.body.to_s
+    text = email.text_part.body.to_s
     assert_match(/12\.4/, body)
     assert_match(/above/, body)
     assert_match(%r{<a href="[^"]+/gauges/[^"]+"[^>]*>[^<]*Cedar River}, body)
+    # Factory subscriber is America/New_York; 00:30 UTC is 7:30 PM EST the prior evening.
+    assert_match(/7:30 PM EST on December 27, 2026/, body)
+    assert_match(/7:30 PM EST on December 27, 2026/, text)
+    assert_no_match(/2026-12-28T00:30:00Z/, body)
   end
 
   test "daily_digest links station names and soft-breaks site numbers" do
@@ -176,6 +210,8 @@ class AlertMailerTest < ActionMailer::TestCase
     assert_match(/ft³\/s/, text)
     assert_no_match(/ft3\/s/, html)
     assert_no_match(/ft3\/s/, text)
+    assert_equal 1, html.scan(/informational only/i).size
+    assert_equal 1, html.scan(%r{https://water\.noaa\.gov}).size
     # Zero-width spaces break phone auto-linking; contiguous digit run must not appear.
     assert_includes html, "\u200B"
     assert_no_match(/\(#{Regexp.escape(site)}\)/, html)
@@ -256,6 +292,43 @@ class AlertMailerTest < ActionMailer::TestCase
       assert_no_match(/<!--\s*\{\{\s*"true"\s*\|\s*disable_/, html)
       assert_no_match(/-->/, html)
       assert_no_match(/BEGIN app\/views/, html)
+      assert_equal 1, html.scan(/informational only/i).size
+      assert_equal 1, html.scan(%r{https://water\.noaa\.gov}).size
     end
+  end
+
+  test "daily_digest subject uses the subscriber local date" do
+    @subscriber.update!(time_zone: "America/Los_Angeles")
+    travel_to Time.utc(2026, 12, 28, 6, 0, 0) do
+      email = AlertMailer.with(
+        subscriber: @subscriber,
+        snapshots: [
+          {
+            name: @location.display_name,
+            site_number: @location.site_number,
+            flood_category: "action",
+            water_level: "5.2",
+            water_level_unit: "ft",
+            url: "https://example.com/g"
+          }
+        ],
+        manage_token: @manage,
+        unsubscribe_token: @unsub
+      ).daily_digest
+
+      # 06:00 UTC on Dec 28 is still Dec 27 in Pacific time.
+      assert_equal "Daily water digest — Dec 27, 2026", email.subject
+    end
+  end
+
+  private
+
+  def assert_flood_disclosure_once(html, text)
+    assert_equal 1, html.scan(/informational only/i).size
+    assert_equal 1, html.scan(%r{https://water\.noaa\.gov}).size
+    assert_no_match(/informational category from NWS NWPS/i, html)
+    assert_no_match(/not an official\s+flood watch or warning/i, html)
+    assert_equal 1, text.scan(/informational only/i).size
+    assert_equal 1, text.scan(%r{https://water\.noaa\.gov}).size
   end
 end
