@@ -9,15 +9,8 @@
 </p>
 <p>
   From <strong><%= (@from_category || "unknown").to_s.tr("_", " ") %></strong>
-  to <strong><%= (@to_category || "unknown").to_s.tr("_", " ") %></strong>
-  <% if @observed_at.present? %>
-    at <%= @observed_at %>
-  <% end %>.
-</p>
-<p class="muted">
-  This is an informational category from NWS NWPS via WaterLevels.org — not an official
-  flood watch or warning. For watches/warnings use
-  <a href="https://water.noaa.gov/">water.noaa.gov</a>.
+  to <strong><%= (@to_category || "unknown").to_s.tr("_", " ") %></strong><% if @observed_at.present? %>
+    at <%= email_timestamp(@observed_at, time_zone: @subscriber&.time_zone) %><% end %>.
 </p>
 <% if @station_url.present? %>
   <p><a href="<%= @station_url %>">View station on WaterLevels.org</a></p>

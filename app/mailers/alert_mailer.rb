@@ -61,7 +61,7 @@ class AlertMailer < ApplicationMailer
     @snapshots = Array(params[:snapshots])
     mail(
       to: @subscriber.email,
-      subject: "Daily water digest — #{Time.current.strftime("%b %-d, %Y")}"
+      subject: "Daily water digest — #{digest_date_label}"
     )
   end
 
@@ -105,6 +105,12 @@ class AlertMailer < ApplicationMailer
     return root_url if location.blank?
 
     gauge_url(state: location.path_state, site_number_slug: location.to_param)
+  end
+
+  def digest_date_label
+    zone = Time.find_zone(@subscriber&.time_zone)
+    now = zone ? Time.current.in_time_zone(zone) : Time.current
+    now.strftime("%b %-d, %Y")
   end
 
   def flood_subject
